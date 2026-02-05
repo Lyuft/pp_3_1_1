@@ -28,7 +28,7 @@ public class MyController {
         List<User> allUsers = userService.getAllUsers();
         model.addAttribute("allUsers", allUsers);
 
-        return "all-users";
+        return "view/all-users";
 	}
 
     @GetMapping(value = "/addNewUser")
@@ -37,7 +37,7 @@ public class MyController {
         User user = new User();
         model.addAttribute("user", user);
 
-        return "user-info";
+        return "view/user-info";
     }
 
     @PostMapping(value = "/saveUser")
@@ -54,7 +54,7 @@ public class MyController {
         User user = userService.getUser(id);
         model.addAttribute("user",user);
 
-        return "user-info";
+        return "view/user-info";
     }
 
     @PostMapping(value = "/deleteUser")

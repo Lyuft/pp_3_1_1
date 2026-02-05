@@ -5,6 +5,7 @@ import com.nikita.spring.mvc.pp_3_1_1.dao.UserRepository;
 import com.nikita.spring.mvc.pp_3_1_1.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
 import java.util.List;
@@ -21,16 +22,19 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
+    @Transactional
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
     @Override
+    @Transactional
     public void saveUser(User user) {
         userRepository.save(user);
     }
 
     @Override
+    @Transactional
     public User getUser(int id) {
 
         User user = null;
@@ -42,6 +46,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
+    @Transactional
     public void deleteUser(int id) {
         userRepository.deleteById(id);
     }
